@@ -1,0 +1,15 @@
+{
+  "name": "@secureguard/notification-service",
+  "version": "2.4.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "@secureguard/types": "*",
+    "@secureguard/database": "*",
+    "@secureguard/logger": "*",
+    "@secureguard/utilities": "*"
+  },
+  "scripts": {
+    "build": "tsc"
+  }
+}

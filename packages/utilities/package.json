@@ -1,0 +1,13 @@
+{
+    "name":  "@secureguard/utilities",
+    "version":  "2.4.0",
+    "main":  "dist/index.js",
+    "types":  "dist/index.d.ts",
+    "scripts":  {
+                    "build":  "tsc --build"
+                },
+    "dependencies":  {
+                         "@secureguard/types":  "*",
+                         "@secureguard/config":  "*"
+                     }
+}

@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f5f9f6;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.011em;
+    background-image: 
+      radial-gradient(at 15% 0%, rgba(16, 185, 129, 0.07) 0px, transparent 48%),
+      radial-gradient(at 85% 0%, rgba(20, 184, 166, 0.05) 0px, transparent 45%),
+      radial-gradient(at 50% 100%, rgba(249, 115, 22, 0.03) 0px, transparent 50%),
+      radial-gradient(at 80% 80%, rgba(56, 189, 248, 0.04) 0px, transparent 45%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.025em;
+    color: #0f172a;
+  }
+}
+
+/* Mint Green Pastel scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f9f6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c2dcc8;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ec7a7;
+}
+
+/* High-contrast typography safety for mint green pastel light theme */
+.text-white {
+  color: #0f172a !important;
+}
+
+/* Ensure text utility classes are always dark, crisp and visible */
+.text-slate-900 {
+  color: #0f172a !important;
+}
+.text-slate-800 {
+  color: #1e293b !important;
+}
+.text-slate-700 {
+  color: #334155 !important;
+}
+.text-slate-600 {
+  color: #475569 !important;
+}
+.text-slate-500 {
+  color: #475569 !important;
+}
+
+/* Maintain crisp pure white text on solid colored buttons, badges, and avatars */
+.bg-emerald-600,
+.bg-emerald-600 *,
+button.bg-emerald-600,
+button.bg-emerald-600 *,
+.bg-teal-600,
+.bg-teal-600 *,
+.bg-green-600,
+.bg-green-600 *,
+.bg-purple-600,
+.bg-purple-600 *,
+.bg-blue-600,
+.bg-blue-600 *,
+button.bg-blue-600,
+button.bg-blue-600 *,
+.bg-red-600,
+.bg-red-600 *,
+.bg-rose-600,
+.bg-rose-600 *,
+.bg-amber-600,
+.bg-amber-600 *,
+.text-white-force,
+.text-white-force * {
+  color: #ffffff !important;
+}
+
+/* Elegant human card styling */
+.card-human {
+  background: #ffffff;
+  border: 1px solid #d8e8dc;
+  box-shadow: 0 1px 3px rgba(19, 35, 24, 0.04), 0 4px 12px -2px rgba(19, 35, 24, 0.05);
+  border-radius: 0.75rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-human:hover {
+  border-color: #c2dcc8;
+  box-shadow: 0 4px 16px -2px rgba(16, 185, 129, 0.08);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.99) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

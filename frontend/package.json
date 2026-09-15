@@ -1,0 +1,25 @@
+{
+  "name": "secureguard-frontend",
+  "version": "2.4.0",
+  "description": "SecureGuard Frontend - React Web Application, UI Components and shared packages",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=packages/types && npm run build --workspace=packages/config && npm run build --workspace=packages/utilities && npm run build --workspace=packages/validation && npm run build --workspace=packages/ui && npm run build --workspace=apps/web",
+    "start": "npm run preview --workspace=apps/web",
+    "loc": "node scripts/count-loc.cjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["cybersecurity", "frontend", "react", "soc", "dashboard"],
+  "author": "SecureGuard Engineering Team",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

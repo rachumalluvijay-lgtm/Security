@@ -1,0 +1,19 @@
+{
+    "name":  "@secureguard/database",
+    "version":  "2.4.0",
+    "main":  "dist/index.js",
+    "types":  "dist/index.d.ts",
+    "scripts":  {
+                    "build":  "tsc --build"
+                },
+    "dependencies":  {
+                         "@secureguard/types":  "*",
+                         "@secureguard/config":  "*",
+                         "@secureguard/logger":  "*",
+                         "@secureguard/utilities":  "*",
+                         "mongoose":  "^8.8.4"
+                     },
+    "devDependencies":  {
+                            "@types/mongoose":  "^5.11.97"
+                        }
+}

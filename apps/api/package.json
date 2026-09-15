@@ -1,0 +1,41 @@
+{
+  "name": "@secureguard/api",
+  "version": "2.4.0",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@secureguard/analytics-service": "*",
+    "@secureguard/audit-service": "*",
+    "@secureguard/config": "*",
+    "@secureguard/database": "*",
+    "@secureguard/logger": "*",
+    "@secureguard/notification-service": "*",
+    "@secureguard/reporting-service": "*",
+    "@secureguard/security": "*",
+    "@secureguard/threat-intelligence-service": "*",
+    "@secureguard/types": "*",
+    "@secureguard/utilities": "*",
+    "@secureguard/validation": "*",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "ws": "^8.18.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
+

@@ -19,7 +19,7 @@ import {
   calculateFailedLoginResult
 } from '@secureguard/security';
 import { AuditService } from '@secureguard/audit-service';
-import { AuditAction, IUserSession } from '@secureguard/types';
+import { AuditAction, IUserSession, UserRole } from '@secureguard/types';
 import { generateUUID } from '@secureguard/utilities';
 import { AuthenticatedRequest } from '../middleware/auth';
 
@@ -183,7 +183,7 @@ export class AuthController {
       passwordHash: hashedPassword,
       firstName: parsed.firstName,
       lastName: parsed.lastName,
-      role: parsed.role,
+      role: UserRole.VIEWER,
       department: parsed.department,
       title: parsed.title,
       phone: parsed.phone,

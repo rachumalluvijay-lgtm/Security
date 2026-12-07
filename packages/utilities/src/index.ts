@@ -221,8 +221,9 @@ export function exportToCSV<T extends Record<string, any>>(data: T[], columns: {
       if (val === null || val === undefined) {
         return '""';
       }
-      const strVal = typeof val === 'object' ? JSON.stringify(val) : String(val);
-      return `"${strVal.replace(/"/g, '""')}"`;
+      const rawStr = typeof val === 'object' ? JSON.stringify(val) : String(val);
+      const safeStr = /^[=+\-@\t\r]/.test(rawStr) ? `'${rawStr}` : rawStr;
+      return `"${safeStr.replace(/"/g, '""')}"`;
     }).join(',');
   });
 

@@ -87,6 +87,17 @@ async function bootstrap() {
     logger.info(`========================================================`);
   });
 
+  const shutdown = (signal: string) => {
+    logger.info(`${signal} received. Closing SECUREGUARD HTTP server gracefully...`);
+    server.close(() => {
+      logger.info('HTTP server closed.');
+      process.exit(0);
+    });
+  };
+
+  process.once('SIGINT', () => shutdown('SIGINT'));
+  process.once('SIGTERM', () => shutdown('SIGTERM'));
+
   return { app, server };
 }
 

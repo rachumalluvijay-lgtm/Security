@@ -14,9 +14,16 @@
     "build": "npm run build --workspace=packages/types && npm run build --workspace=packages/config && npm run build --workspace=packages/utilities && npm run build --workspace=packages/validation && npm run build --workspace=packages/logger && npm run build --workspace=packages/security && npm run build --workspace=packages/database && npm run build --workspace=services/audit-service && npm run build --workspace=services/notification-service && npm run build --workspace=services/analytics-service && npm run build --workspace=services/reporting-service && npm run build --workspace=services/threat-intelligence-service && npm run build --workspace=apps/api",
     "start": "npm run start --workspace=apps/api",
     "loc": "node scripts/count-loc.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
-  "keywords": ["cybersecurity", "backend", "api", "soc", "threat-intelligence"],
+  "keywords": [
+    "cybersecurity",
+    "backend",
+    "api",
+    "soc",
+    "threat-intelligence"
+  ],
   "author": "SecureGuard Engineering Team",
   "license": "UNLICENSED",
   "devDependencies": {

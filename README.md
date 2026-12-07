@@ -24,3 +24,16 @@ npm run loc
 
 ## Reconstructing Full Monorepo
 Copy the contents of this `backend/` folder together with `frontend/` and `database/` folders into a single root. The directory structure will reconstruct the original monorepo correctly.
+
+---
+
+## Monorepo Structure & Testing
+
+This repository contains both the TypeScript backend (`apps/api`, `services/*`, `packages/*`) and the React frontend (`frontend/`).
+
+```bash
+npm install
+npm run build
+npm run typecheck
+npx vitest run
+```

@@ -4,6 +4,7 @@
  */
 
 import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
 import { authenticate, requirePermission } from '../middleware/auth';
 import { PERMISSIONS } from '@secureguard/config';
 
@@ -27,12 +28,23 @@ import { SearchController } from '../controllers/searchController';
 
 export const apiRouter = Router();
 
+const authRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: Number(process.env.AUTH_RATE_LIMIT_MAX || 25),
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: 'Too many authentication attempts. Please try again later.'
+  }
+});
+
 // ============================================================================
 // 1. AUTHENTICATION & PROFILE
 // ============================================================================
 const authRouter = Router();
-authRouter.post('/login', AuthController.login);
-authRouter.post('/register', AuthController.register);
+authRouter.post('/login', authRateLimiter, AuthController.login);
+authRouter.post('/register', authRateLimiter, AuthController.register);
 authRouter.post('/refresh', AuthController.refreshToken);
 authRouter.post('/logout', authenticate, AuthController.logout);
 authRouter.get('/profile', authenticate, AuthController.getProfile);

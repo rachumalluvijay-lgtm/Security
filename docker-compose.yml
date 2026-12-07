@@ -1,0 +1,25 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    environment:
+      NODE_ENV: production
+      API_PORT: 8090
+      JWT_SECRET: ${JWT_SECRET:-change_me_before_production}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change_me_refresh_before_production}
+      MONGODB_URI: mongodb://mongodb:27017/secureguard
+    depends_on:
+      - mongodb
+
+volumes:
+  mongo_data:

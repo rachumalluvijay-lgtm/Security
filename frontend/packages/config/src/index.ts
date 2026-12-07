@@ -335,6 +335,26 @@ export const PUBLIC_CONFIG = {
   }
 } as const;
 
+import crypto from 'crypto';
+
+let ephemeralAccessSecret: string | null = null;
+let ephemeralRefreshSecret: string | null = null;
+
+function resolveServerSecret(envKey: 'JWT_SECRET' | 'JWT_REFRESH_SECRET', cacheKind: 'access' | 'refresh'): string {
+  if (isBrowser) return '';
+  const configured = runtimeEnv[envKey] && String(runtimeEnv[envKey]).trim();
+  if (configured) return configured;
+  if (runtimeEnv.NODE_ENV === 'production') {
+    throw new Error(`${envKey} environment variable must be set in production.`);
+  }
+  if (cacheKind === 'access') {
+    if (!ephemeralAccessSecret) ephemeralAccessSecret = crypto.randomBytes(32).toString('hex');
+    return ephemeralAccessSecret;
+  }
+  if (!ephemeralRefreshSecret) ephemeralRefreshSecret = crypto.randomBytes(32).toString('hex');
+  return ephemeralRefreshSecret;
+}
+
 // ----------------------------------------------------------------------------
 // 3B. SERVER-ONLY CONFIGURATION
 // ----------------------------------------------------------------------------
@@ -345,12 +365,12 @@ export const PUBLIC_CONFIG = {
 export const SERVER_CONFIG = {
   ...PUBLIC_CONFIG,
   JWT: {
-    ACCESS_SECRET: isBrowser
-      ? ''
-      : (runtimeEnv.JWT_SECRET || 'secureguard-enterprise-super-secret-jwt-key-2026'),
-    REFRESH_SECRET: isBrowser
-      ? ''
-      : (runtimeEnv.JWT_REFRESH_SECRET || 'secureguard-enterprise-super-secret-refresh-key-2026'),
+    get ACCESS_SECRET(): string {
+      return resolveServerSecret('JWT_SECRET', 'access');
+    },
+    get REFRESH_SECRET(): string {
+      return resolveServerSecret('JWT_REFRESH_SECRET', 'refresh');
+    },
     ACCESS_EXPIRY: '15m',
     REFRESH_EXPIRY: '7d'
   },
